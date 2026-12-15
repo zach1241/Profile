@@ -32,3 +32,5 @@
 .price-disclaimer span:before{color:#111111}
 .proposal-form input:focus,.proposal-form select:focus,.proposal-form textarea:focus{outline:2px solid #111111;outline-offset:1px}
 :focus-visible{outline-color:#555555}
+
+.agency-tracks{padding-block:clamp(3rem,7vw,6rem)}.agency-tracks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.agency-tracks-grid>a{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:clamp(1.25rem,3vw,2.25rem);border:1px solid var(--line);border-radius:var(--radius);background:#f6f6f6;transition:background .2s ease}.agency-tracks-grid>a:hover{background:#ededed}.agency-tracks-grid h3{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.2;margin:.35rem 0}.agency-tracks-grid p{margin:0;color:var(--muted)}.agency-tracks-grid small{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.agency-tracks-grid a>span{font-size:1.5rem}@media(max-width:700px){.agency-tracks-grid{grid-template-columns:1fr}}
