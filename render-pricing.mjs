@@ -1,9 +1,9 @@
 // Build-time pricing renderer. One JSON source drives every plan and its full inclusions.
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderPricing(data) {
-  if (!Array.isArray(data.categories) || data.categories.length !== 3) throw new Error('Expected exactly three pricing categories');
+  if (!Array.isArray(data.categories) || !data.categories.length) throw new Error('Expected at least one pricing category');
   const panels = data.categories.map((category, categoryIndex) => {
-    if (category.tiers.length !== 3 || !category.features.every(row => row[1].length === 3)) throw new Error('Pricing data shape mismatch');
+    if (!category.tiers.length || !category.features.every(row => row[1].length === category.tiers.length)) throw new Error('Pricing data shape mismatch');
     const cards = category.tiers.map((tier, index) => {
       const highlights = category.features.slice(0,4).map(([label,values]) => `<li><span>${esc(label)}</span><strong>${esc(values[index])}</strong></li>`).join('');
       const inclusions = category.features.map(([label,values]) => `<li><span>${esc(label)}</span><strong>${esc(values[index])}</strong></li>`).join('');
@@ -17,7 +17,7 @@ export function renderPricing(data) {
     }).join('');
     return `<div class="price-panel" id="panel-${category.id}" role="tabpanel" aria-labelledby="tab-${category.id}" tabindex="0" ${categoryIndex?'hidden':''}>
       <p class="pricing-eyebrow">${esc(category.eyebrow)}</p>
-      <div class="plan-grid">${cards}</div>
+      <div class="plan-grid${category.tiers.length === 2 ? ' plan-grid--two' : ''}">${cards}</div>
       <p class="pricing-scope">${esc(category.terms)}</p>
     </div>`;
   }).join('');

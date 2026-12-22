@@ -304,3 +304,34 @@
   .pricing-section .plan-action { grid-template-columns: minmax(0, 1fr) 28px; gap: 12px; font-size: 12px; }
   .pricing-section .plan-action > .plan-action-icon { width: 28px; height: 28px; }
 }
+
+/* Automation and technical care — matched to the agency's editorial layout. */
+.technical-services{background:var(--paper)}
+.technical-heading{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:clamp(22px,6vw,100px);align-items:end;margin-bottom:clamp(30px,4vw,66px)}
+.technical-heading .display{margin-top:22px;font-size:clamp(52px,7vw,105px)}
+.technical-heading>p{color:var(--muted);max-width:440px;font-size:clamp(16px,1.5vw,20px);line-height:1.6}
+.technical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,38px)}
+.technical-card{min-width:0;background:#fff;border:1px solid #e1e1dc;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.technical-card>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.technical-card-content{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:clamp(22px,3vw,44px)}
+.technical-card h3{font-size:clamp(25px,2.7vw,41px);letter-spacing:-.035em;line-height:1.12;margin-bottom:15px}
+.technical-card p{color:var(--muted);font-size:16px;margin-bottom:21px;line-height:1.65}
+.technical-card ul{list-style:none;padding:0;margin:0 0 28px;width:100%}
+.technical-card li{border-top:1px solid #e7e7e3;padding:12px 0 12px 22px;position:relative;font-size:15px;line-height:1.5}
+.technical-card li::before{content:'✓';position:absolute;left:0;top:12px;font-weight:600}
+.technical-card .pill{margin-top:auto;max-width:100%;white-space:normal;text-align:left}
+.pricing-section .plan-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pricing-section #panel-tech .plan-price{font-size:clamp(34px,4vw,60px)}
+.pricing-section #panel-tech .plan-main{min-height:0}
+@media(max-width:800px){
+  .technical-heading{grid-template-columns:1fr;gap:20px}
+  .technical-heading>p{max-width:620px}
+  .technical-card-content{padding:22px}
+  .technical-card .pill{padding:13px 16px;font-size:12px}
+  .pricing-section .price-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px}
+  .pricing-section .price-tab{width:100%;white-space:normal;padding:12px 7px;text-align:center}
+}
+@media(max-width:560px){
+  .technical-grid,.pricing-section .plan-grid--two{grid-template-columns:1fr}
+  .technical-heading .display{font-size:clamp(42px,10vw,60px)}
+}
