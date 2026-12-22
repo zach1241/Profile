@@ -26,6 +26,7 @@ const required = [
  'index.html', 'agency.css', 'agency.js', 'founder/index.html', 'site.css', 'projects/index.html', 'blog/index.html',
  'portfolio/index.html', 'portfolio/portfolio.css', 'portfolio/portfolio.js',
  'experience/index.html', 'experience/digital-revolution/index.html', 'experience/peak-leads/index.html', 'experience/experience.css', 'experience/experience.js',
+ 'assets/home/chatbot-lead-qualification.webp', 'assets/home/website-app-maintenance.webp',
  'assets/blog/what-search-console-can-and-cannot-tell-you.webp',
  'assets/blog/algorithm-updates-vs-seo-fundamentals.webp',
  'assets/blog/organic-leads-start-with-the-page.webp',

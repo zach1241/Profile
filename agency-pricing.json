@@ -6,7 +6,7 @@
   "sharedTerms": [
     {
       "title": "All pricing is in US dollars",
-      "description": "Website builds use one-time project fees; SEO and advertising are monthly management retainers."
+      "description": "Website builds and chatbot setup use one-time project fees; SEO, advertising and website care use monthly retainers. Any ongoing chatbot costs are separately agreed."
     },
     {
       "title": "Ad budgets stay in your account",
@@ -388,6 +388,86 @@
             "$2,000",
             "$6,000",
             "$12,000"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tech",
+      "tab": "Automation & Care",
+      "eyebrow": "Reduce manual lead admin and maintain reliable digital systems with a package tailored to your business.",
+      "terms": "Setup and monthly care are quoted after reviewing your existing systems, scope, hosting and integration requirements. Platform subscriptions, AI usage, hosting, domains, substantial development and migrations outside the agreed allowance are separate. Monitoring is not a guarantee of uninterrupted uptime; response times and support hours are agreed in writing.",
+      "tiers": [
+        {
+          "name": "Chatbot Integration",
+          "price": "Custom quote",
+          "cadence": "one-time setup · optional ongoing support",
+          "description": "Capture, qualify and deliver website enquiries automatically using a chatbot designed around your business.",
+          "recommended": false
+        },
+        {
+          "name": "Website & App Care",
+          "price": "Custom quote",
+          "cadence": "monthly maintenance package",
+          "description": "Ongoing website and web application health checks, maintenance and technical assistance for your digital systems.",
+          "recommended": false
+        }
+      ],
+      "features": [
+        [
+          "Core service",
+          [
+            "Website chatbot",
+            "Website / app maintenance"
+          ]
+        ],
+        [
+          "Daily availability monitoring",
+          [
+            "Optional ongoing care",
+            "Included"
+          ]
+        ],
+        [
+          "Lead qualification and delivery",
+          [
+            "Email / supported CRM",
+            "Not included"
+          ]
+        ],
+        [
+          "DNS and SSL management",
+          [
+            "As required for setup",
+            "Included in agreed scope"
+          ]
+        ],
+        [
+          "Migration planning and execution",
+          [
+            "Not included",
+            "Scoped to requirements"
+          ]
+        ],
+        [
+          "Backup and update checks",
+          [
+            "Not included",
+            "As applicable"
+          ]
+        ],
+        [
+          "Troubleshooting and reporting",
+          [
+            "Setup testing and handoff",
+            "Agreed recurring support"
+          ]
+        ],
+        [
+          "Ongoing platform fees",
+          [
+            "Quoted separately",
+            "Quoted separately"
           ]
         ]
       ]

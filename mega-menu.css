@@ -38,3 +38,9 @@
 .site-nav:has(.lp360-nav) .menu-toggle{display:block;margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){.lp360-dropdown{animation:none}.lp360-menu summary span{transition:none}}
+/* Keep the additional technical services link inside the desktop navigation. */
+@media (min-width:1001px) and (max-width:1240px){
+  .lp360-nav{gap:8px;padding-inline:10px}
+  .lp360-nav a,.lp360-nav summary{font-size:12px}
+  .site-nav:has(.lp360-nav){gap:8px}
+}

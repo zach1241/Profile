@@ -5,7 +5,7 @@
   const panels = new Map(ids.map(id => [id, document.getElementById('panel-'+id)]));
   const service = document.getElementById('inquiry-service');
   const plan = document.getElementById('inquiry-plan');
-  const serviceName = {seo:'SEO',ads:'Paid Advertising',web:'Web Design'};
+  const serviceName = {seo:'SEO',ads:'Paid Advertising',web:'Web Design',tech:'Automation & Care'};
   const getPlans = category => [...(panels.get(category)?.querySelectorAll('[data-inquiry-plan]') || [])].map(a => a.dataset.inquiryPlan);
   const fillPlanOptions = (preferred) => {
     const category = Object.keys(serviceName).find(id => serviceName[id] === service.value);
