@@ -157,8 +157,8 @@
     {
       "id": "seo",
       "tab": "SEO",
-      "eyebrow": "Search visibility, original content and community promotion.",
-      "terms": "Each plan covers one website and one business location. On-page work improves existing pages; it does not include building new pages. Community group shares are up-to monthly targets, distributed over the month in relevant groups that allow promotion; group approval is outside our control. Backlinks are earned outreach targets, not guarantees.",
+      "eyebrow": "Search visibility, original content, community promotion and ChatGPT & AI search optimization.",
+      "terms": "Each plan covers one website and one business location. On-page work improves existing pages; it does not include building new pages. Community group shares are up-to monthly targets, distributed over the month in relevant groups that allow promotion; group approval is outside our control. Backlinks are earned outreach targets, not guarantees. ChatGPT business profile creation or claiming and verification assistance are included where supported, with client authorization and subject to platform eligibility and approval. AI search optimization does not guarantee placement or recommendations.",
       "tiers": [
         {
           "name": "Local Essentials",
@@ -213,6 +213,22 @@
             "2",
             "4",
             "8"
+          ]
+        ],
+        [
+          "ChatGPT business profile setup & optimization (where eligible)",
+          [
+            "Included",
+            "Included",
+            "Included"
+          ]
+        ],
+        [
+          "AI search optimization",
+          [
+            "Included",
+            "Included",
+            "Included"
           ]
         ],
         [
