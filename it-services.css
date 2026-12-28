@@ -75,3 +75,8 @@
   .it-actions .pill{padding:14px 19px}
 }
 @media(prefers-reduced-motion:reduce){.it-page *{scroll-behavior:auto!important;transition:none!important}}
+/* The homepage drawer uses absolute mobile nav positioning. On these pages
+   the shared header opens inline; let its existing left/right insets set width. */
+@media(max-width:800px){
+  .it-page .site-nav .lp360-nav{width:auto;max-width:calc(100% - 2 * var(--pad))}
+}
