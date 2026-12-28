@@ -44,3 +44,6 @@
   .lp360-nav a,.lp360-nav summary{font-size:12px}
   .site-nav:has(.lp360-nav){gap:8px}
 }
+
+/* Keep the approved IT photography in its natural colour palette. */
+.lp360-menu[data-mega="tech"] .lp360-menu-visual img{filter:none}

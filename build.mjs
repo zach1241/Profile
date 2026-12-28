@@ -2,6 +2,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, readFileS
 import { join } from 'node:path';
 import { renderPricing } from './render-pricing.mjs';
 import { renderExperience } from './scripts/render-experience.mjs';
+import { renderITServices } from './scripts/render-it-services.mjs';
+import { itPages } from './scripts/it-services-data.mjs';
 
 const output = 'dist';
 rmSync(output, { recursive: true, force: true });
@@ -56,6 +58,8 @@ const required = [
  'Zachary-Clint-Swanepoel-CV-2026.pdf', 'zach profile.jpg',
 ];
 renderExperience(output);
+renderITServices(output, template);
+required.push('it-services.css', 'it-services.js', ...itPages.flatMap(page => ['services/'+page.slug+'/index.html', 'assets/it-services/'+page.image+'.webp']));
 required.push('experience/editorial.css', 'experience/projects.json');
 for (const file of required) if (!existsSync(join(output,file))) throw new Error('Missing required public file: '+file);
 const permittedProjects = new Set(["turning-a-vision-into-reality","procom-redesign","how-i-start-an-seo-audit","lamile-resourcing-services","logic-lc","rc-premium-detailing","in-trade-crm"]);

@@ -9,9 +9,11 @@
   const getPlans = category => [...(panels.get(category)?.querySelectorAll('[data-inquiry-plan]') || [])].map(a => a.dataset.inquiryPlan);
   const fillPlanOptions = (preferred) => {
     const category = Object.keys(serviceName).find(id => serviceName[id] === service.value);
-    const names = category ? getPlans(category) : [];
+    const isIt = service.selectedOptions[0]?.hasAttribute('data-it-inquiry');
+    const names = isIt ? ['Tailored quote'] : category ? getPlans(category) : [];
     plan.replaceChildren(...['Not sure yet', ...names].map(name => new Option(name,name)));
     if (names.includes(preferred)) plan.value = preferred;
+    else if (isIt) plan.value = 'Tailored quote';
   };
   function selectCategory(id, focus=false, updateUrl=true) {
     if (!ids.includes(id)) return;
@@ -47,6 +49,11 @@
     fillPlanOptions(link.dataset.inquiryPlan);
   }));
   service?.addEventListener('change',()=>fillPlanOptions());
+  // Dedicated IT pages link here with an explicit service slug. Do not change
+  // the existing pricing category selection or its URL parameter.
+  const requestedIt = new URLSearchParams(location.search).get('inquiry');
+  const itOption = [...service.options].find(option => option.dataset.itInquiry === requestedIt);
+  if (itOption && requestedIt) service.value = itOption.value;
   fillPlanOptions();
   const nav = document.getElementById('nav-links');
   const toggle = document.getElementById('menu-toggle');
@@ -70,7 +77,9 @@
       'Project details:',
       fields.get('message'),
       '',
-      'Please contact me to discuss scope and, if suitable, an Upwork contract.'
+      service.selectedOptions[0]?.hasAttribute('data-it-inquiry')
+        ? 'Please contact me to discuss scope, availability and a tailored IT quote.'
+        : 'Please contact me to discuss scope and, if suitable, an Upwork contract.'
     ].join('\n');
     const mailto='mailto:zacharyswanepoel9@gmail.com?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
     document.getElementById('form-note').textContent='Your email app should open with your inquiry prepared. Review it and click Send there. If it does not open, use the email address on the left or book a consultation.';
