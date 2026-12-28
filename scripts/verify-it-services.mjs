@@ -68,3 +68,31 @@ for(const page of itPages) {
 }
 assert.equal(new Set(services.map(s=>s.image)).size,7,'Seven separate service images expected');
 console.log('IT service verification passed: eight pages, seven images, SEO and sitemap, local coverage, navigation, enquiry routing and '+referenceCount+' local references.');
+
+// The payment policy must be discoverable before the customer commits to an IT booking.
+const policyUrl = new URL('/payment-policy/',origin);
+const policy = read(targetFor(policyUrl));
+const policyElements = tags(policy);
+assert.equal(policyElements.filter(e=>e.tag==='h1').length,1);
+assert.ok(policy.includes('<link rel="canonical" href="'+policyUrl.href+'">'));
+assert.ok(sitemap.includes('<loc>'+policyUrl.href+'</loc>'));
+assert.ok(home.includes('href="/payment-policy/"'));
+for(const page of itPages) {
+  const html=read(targetFor(new URL(servicePath(page.slug),origin)));
+  assert.ok(html.includes('class="it-text-link" href="/payment-policy/"'),'Missing in-context payment terms link for '+page.slug);
+}
+for(const term of ['From R250','From R450','From R500','From R1,250 / month','100% before the remote session','50% deposit; remaining 50% on completion','Monthly fee payable in advance','100% of the approved purchase cost','Deposits are not automatically forfeited','applicable South African law']) assert.ok(policy.includes(term),'Missing policy term: '+term);
+assert.ok(policy.includes('/?inquiry=it-services#contact'));
+const policyIds=policyElements.filter(e=>e.a.id).map(e=>e.a.id);
+assert.equal(policyIds.length,new Set(policyIds).size,'Duplicate payment policy IDs');
+for(const {a} of policyElements) {
+  for(const key of ['aria-controls','aria-labelledby'])for(const id of (a[key]||'').split(/\s+/).filter(Boolean))assert.ok(policyIds.includes(id),'Missing policy ARIA target: '+id);
+  for(const value of [a.href,a.src].filter(Boolean)){
+    const ref=new URL(decode(value),policyUrl);
+    if(!['http:','https:'].includes(ref.protocol)||ref.origin!==origin)continue;
+    const file=targetFor(ref);
+    assert.ok(file,'Broken policy link: '+value);
+    if(ref.hash&&extname(file)==='.html')assert.ok(tags(read(file)).some(e=>e.a.id===decodeURIComponent(ref.hash.slice(1))),'Broken policy anchor '+value);
+  }
+}
+console.log('IT payment policy verified: pricing, payment rules, booking CTA, sitemap, service links and anchor targets.');

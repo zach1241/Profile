@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { overview, services, itPages, servicePath } from './it-services-data.mjs';
+import { renderPaymentPolicy, paymentPolicyPath } from './render-payment-policy.mjs';
 
 const origin = 'https://www.localpresence360.com';
 const company = 'Local Presence 360';
@@ -49,8 +50,8 @@ function renderFaq(page) {
 function renderProcess() {
   return '<section class="it-section" aria-labelledby="process-title"><div class="it-section-heading"><h2 id="process-title">How it works.</h2></div><div class="it-process">' +
     '<div><strong>Tell us what you need.</strong><p>Share the issue or requirements, devices, business location and any relevant background.</p></div>' +
-    '<div><strong>Agree the scope.</strong><p>We confirm suitability, availability, what is included and the cost before starting.</p></div>' +
-    '<div><strong>Get practical help.</strong><p>We carry out the agreed work and discuss the outcome or next steps with you.</p></div></div></section>';
+    '<div><strong>Agree the scope and payment.</strong><p>We confirm suitability, availability, what is included and the cost. Accept your quote and pay the required deposit or advance payment to confirm your booking.</p></div>' +
+    '<div><strong>Get practical help.</strong><p>We carry out the agreed work, discuss the outcome and invoice any remaining balance on completion.</p></div></div><p class="it-payment-note">Read our <a class="it-text-link" href="'+paymentPolicyPath+'">IT payment policy</a> for starting prices, deposits, booking terms and refunds.</p></section>';
 }
 function renderPage(page, header, footer) {
   const isOverview = page === overview;
@@ -123,6 +124,7 @@ export function renderITServices(output, homepage) {
   const header = homepage.match(/<header class="site-nav"[^>]*>[\s\S]*?<\/header>/)?.[0];
   const footer = homepage.match(/<footer class="footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
   if (!header || !footer) throw new Error('IT services require the existing site navigation and footer');
+  renderPaymentPolicy(output, header, footer);
   for (const page of itPages) {
     const folder = join(output, 'services', page.slug);
     mkdirSync(folder, {recursive:true});
